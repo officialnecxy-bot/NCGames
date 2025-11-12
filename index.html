@@ -3,206 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NCGame - Premium</title>
+    <title>NCGames - Premium</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        brand: { dark: '#0f172a', card: '#1e293b', gold: '#FACC15', green: '#10b981', red: '#ef4444', violet: '#8b5cf6' }
-                    },
-                    animation: { 'slide-up': 'slideUp 0.2s ease-out forwards' },
-                    keyframes: { slideUp: { '0%': { transform: 'translateY(100%)' }, '100%': { transform: 'translateY(0)' } } }
+                    fontFamily: { sans: ['Inter', 'sans-serif'], premium: ['Cinzel', 'serif'] },
+                    colors: { brand: { dark: '#0f172a', card: '#1e293b', gold: '#FACC15', green: '#10b981', red: '#ef4444', violet: '#8b5cf6' } },
+                    animation: { 'slide-up': 'slideUp 0.2s ease-out forwards', 'fade-in': 'fadeIn 0.4s ease-out forwards' },
+                    keyframes: { slideUp: { '0%': { transform: 'translateY(100%)' }, '100%': { transform: 'translateY(0)' } }, fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } } }
                 }
             }
         }
     </script>
     <style>
         body { background-color: #0f172a; color: white; -webkit-tap-highlight-color: transparent; }
-        .glass-header { background: rgba(30, 41, 59, 0.98); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .glass-header { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        .auth-glass { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
         .btn-press:active { transform: scale(0.95); transition: transform 0.1s; }
-        .gradient-green { background: linear-gradient(to bottom, #4ade80, #16a34a); }
-        .gradient-violet { background: linear-gradient(to bottom, #c084fc, #7c3aed); }
-        .gradient-red { background: linear-gradient(to bottom, #ff5252, #e11d48); }
         .number-ball { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 800; font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
-        .ball-0 { background: conic-gradient(#ef4444 50%, #8b5cf6 0); }
-        .ball-5 { background: conic-gradient(#10b981 50%, #8b5cf6 0); }
+        .ball-0 { background: conic-gradient(#ef4444 50%, #8b5cf6 0); } .ball-5 { background: conic-gradient(#10b981 50%, #8b5cf6 0); }
         .ball-red { background: #ef4444; } .ball-green { background: #10b981; }
         .custom-scroll::-webkit-scrollbar { display: none; }
-        .modal-overlay { background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); }
-        select.currency-select { -webkit-appearance: none; background: transparent; background-image: none; text-align: center; }
+        .modal-overlay { background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); }
+        select.currency-select { -webkit-appearance: none; background: transparent; text-align: center; }
+        .avatar-select.selected { border-color: #FACC15; transform: scale(1.1); box-shadow: 0 0 15px rgba(250, 204, 21, 0.5); }
+        .tab-btn { transition: all 0.3s ease; }
+        .tab-btn.active { color: #FACC15; border-bottom: 2px solid #FACC15; }
+        .tab-btn.inactive { color: #64748b; border-bottom: 2px solid transparent; }
     </style>
 </head>
-<body class="h-screen flex flex-col overflow-hidden text-sm font-sans select-none">
+<body class="h-screen flex flex-col overflow-hidden text-sm font-sans select-none bg-[#0f172a]">
 
     <!-- AUTH SCREEN -->
-    <div id="auth-view" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-[#0f172a]">
-        <div class="w-full max-w-sm bg-brand-card p-8 rounded-3xl border border-slate-700 shadow-2xl relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-gold via-red-500 to-brand-gold"></div>
-            <div class="text-center mb-6">
-                <h1 class="text-4xl font-black tracking-tighter italic">NC<span class="text-brand-gold">Game</span></h1>
-                <p class="text-slate-400 text-xs mt-2">Next Gen Casino</p>
+    <div id="auth-view" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-[#0f172a] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]">
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-brand-gold/10 rounded-full blur-[80px]"></div>
+        
+        <div class="mb-8 text-center relative z-10 animate-fade-in">
+            <h1 class="text-5xl font-black tracking-tighter font-premium text-white drop-shadow-[0_0_15px_rgba(250,204,21,0.4)]">
+                NC<span class="text-brand-gold">Games</span>
+            </h1>
+            <p class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.3em] mt-2">Premium Casino</p>
+        </div>
+
+        <div class="w-full max-w-sm auth-glass p-6 rounded-[2rem] relative z-10 overflow-hidden animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="flex mb-6 border-b border-slate-700/50">
+                <button onclick="switchAuth('login')" id="tab-login" class="tab-btn active w-1/2 pb-3 text-sm font-bold uppercase tracking-wider">Login</button>
+                <button onclick="switchAuth('signup')" id="tab-signup" class="tab-btn inactive w-1/2 pb-3 text-sm font-bold uppercase tracking-wider">Register</button>
             </div>
-            <div class="flex border-b border-slate-700 mb-6">
-                <button onclick="switchAuth('login')" id="tab-login" class="w-1/2 pb-3 text-brand-gold border-b-2 border-brand-gold font-bold transition">Login</button>
-                <button onclick="switchAuth('signup')" id="tab-signup" class="w-1/2 pb-3 text-slate-500 font-bold transition">Register</button>
-            </div>
-            <form onsubmit="handleAuth(event)" class="space-y-4">
-                <div><label class="text-[10px] text-slate-400 uppercase font-bold ml-1">Email</label><input type="email" id="auth-email" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none focus:border-brand-gold transition" placeholder="user@example.com" required></div>
-                <div id="phone-field" class="hidden"><label class="text-[10px] text-slate-400 uppercase font-bold ml-1">Phone</label><input type="tel" id="auth-phone" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none focus:border-brand-gold transition" placeholder="9876543210"></div>
-                <div><label class="text-[10px] text-slate-400 uppercase font-bold ml-1">Password</label><input type="password" id="auth-pass" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none focus:border-brand-gold transition" placeholder="••••••" required></div>
-                <button type="submit" id="auth-btn" class="w-full bg-brand-gold hover:bg-yellow-400 text-black font-bold py-4 rounded-xl shadow-lg transition mt-2">LOGIN NOW</button>
-                <p id="auth-msg" class="text-center text-xs text-red-400 h-4"></p>
+
+            <form onsubmit="handleAuth(event)" class="space-y-5">
+                <div class="group">
+                    <label class="text-[10px] text-slate-400 uppercase font-bold ml-1 mb-1 block">Email / Mobile</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-4 top-4 text-slate-500 group-focus-within:text-brand-gold transition"></i>
+                        <input type="text" id="auth-input" class="w-full bg-slate-900/50 border border-slate-700/50 rounded-2xl py-3.5 pl-11 pr-4 text-white placeholder-slate-600 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition font-medium" placeholder="Enter Email or Phone" required>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <label class="text-[10px] text-slate-400 uppercase font-bold ml-1 mb-1 block">Password</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-4 top-4 text-slate-500 group-focus-within:text-brand-gold transition"></i>
+                        <input type="password" id="auth-pass" class="w-full bg-slate-900/50 border border-slate-700/50 rounded-2xl py-3.5 pl-11 pr-4 text-white placeholder-slate-600 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition font-medium" placeholder="••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="auth-btn" class="w-full bg-gradient-to-r from-brand-gold to-yellow-600 text-black font-black py-4 rounded-2xl shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 uppercase tracking-widest text-xs mt-4">
+                    LOGIN NOW
+                </button>
+                
+                <p id="auth-msg" class="text-center text-xs text-red-400 min-h-[1rem] font-bold mt-2"></p>
             </form>
+
+            <div id="signup-bonus-msg" class="text-center mt-4 hidden animate-fade-in">
+                <p class="text-[10px] text-green-400 font-bold bg-green-500/10 py-1.5 px-4 rounded-full inline-block border border-green-500/20">🎁 ₹25 Free Bonus Applied</p>
+            </div>
         </div>
     </div>
 
     <!-- GAME UI -->
     <div id="game-view" class="hidden flex-1 flex flex-col h-full relative bg-[#0f172a]">
         <!-- Header -->
-        <header class="glass-header h-14 px-4 flex items-center justify-between z-30 shrink-0">
-            <div class="font-black text-xl italic tracking-tighter">NC<span class="text-brand-gold">Game</span></div>
-            
-            <div class="flex items-center gap-2">
-                <!-- Rules Button -->
-                <button onclick="openModal('rules-modal')" class="bg-slate-800 p-1.5 rounded-lg text-slate-300 hover:text-white border border-slate-700 text-[10px] flex items-center gap-1 font-bold">
-                    <i class="fa-solid fa-book-open text-brand-gold"></i> Rules
-                </button>
+        <header class="glass-header h-18 px-4 flex items-center justify-between z-30 shrink-0 relative py-2">
+            <div class="z-20 flex-shrink-0 mr-2">
+                <h1 class="text-2xl md:text-3xl font-premium font-black tracking-wide text-white drop-shadow-md italic">
+                    NC<span class="text-brand-gold">Games</span>
+                </h1>
+            </div>
 
-                <div class="bg-slate-900 border border-slate-700 rounded-full pl-3 pr-1 py-1 flex items-center gap-2">
-                    <select id="wallet-select" onchange="switchWallet(this.value)" class="currency-select text-brand-gold font-bold text-xs outline-none w-12">
-                        <option value="INR">INR</option><option value="USDT">USDT</option><option value="BTC">BTC</option>
-                    </select>
-                    <div class="h-3 w-px bg-slate-700"></div>
-                    <span id="user-balance" class="font-mono font-bold text-white text-sm">0.00</span>
-                    <button onclick="openModal('deposit-modal')" class="w-6 h-6 bg-brand-gold rounded-full text-black flex items-center justify-center text-[10px] hover:bg-white transition ml-1"><i class="fa-solid fa-plus"></i></button>
+            <div class="flex items-center gap-2 z-20 ml-auto">
+                <!-- Wallet Pill -->
+                <div class="bg-slate-900/90 border border-slate-700 rounded-full pl-2 pr-1 py-1 flex items-center gap-2 shadow-xl">
+                    <div class="relative w-7 h-7 bg-slate-800 rounded-full flex items-center justify-center border border-slate-600 overflow-hidden">
+                        <span id="curr-icon" class="text-brand-gold font-black text-sm">₹</span>
+                        <select id="wallet-select" onchange="switchWallet(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer">
+                            <option value="INR">₹</option><option value="USDT">$</option><option value="BTC">₿</option>
+                        </select>
+                    </div>
+                    <span id="user-balance" class="font-mono font-bold text-white text-sm min-w-[40px] text-center" onclick="openModal('deposit-modal')">0.00</span>
+                    <!-- Deposit Btn -->
+                    <button onclick="openModal('deposit-modal')" class="w-7 h-7 rounded-full bg-gradient-to-b from-brand-gold to-yellow-600 text-black flex items-center justify-center text-[10px] shadow-md hover:scale-110 transition border border-yellow-300/50">
+                        <i class="fa-solid fa-plus font-bold"></i>
+                    </button>
                 </div>
-                <button onclick="toggleMenu()" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 border border-slate-700"><i class="fa-solid fa-bars"></i></button>
+
+                <!-- Withdraw Button -->
+                <button onclick="openModal('withdraw-modal')" class="w-10 h-10 bg-slate-800/80 rounded-full text-red-400 border border-slate-600 flex items-center justify-center text-sm hover:bg-slate-700 hover:text-red-300 hover:border-red-500/50 transition shadow-lg">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                </button>
+                
+                <!-- Menu Button -->
+                <button onclick="toggleMenu()" class="w-10 h-10 rounded-full bg-slate-800/50 border border-slate-600 flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-700 transition backdrop-blur-sm">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
             </div>
         </header>
 
         <!-- Dropdown Menu -->
-        <div id="menu-dropdown" class="absolute top-14 right-0 w-56 bg-brand-card border-l border-b border-slate-700 hidden z-40 rounded-bl-2xl shadow-2xl">
-            <div class="p-4 border-b border-slate-700"><p class="text-[10px] text-slate-500 font-bold">ACCOUNT</p><p id="menu-email" class="text-xs font-bold truncate text-white">...</p></div>
-            <button onclick="openModal('settings-modal')" class="w-full text-left p-4 hover:bg-slate-800 text-xs font-bold flex gap-3 border-b border-slate-800/50"><i class="fa-solid fa-gear text-slate-400"></i> Settings</button>
-            <button onclick="openSupport()" class="w-full text-left p-4 hover:bg-slate-800 text-xs font-bold flex gap-3"><i class="fa-solid fa-headset text-brand-gold"></i> Support</button>
-            <button onclick="openModal('withdraw-modal')" class="w-full text-left p-4 hover:bg-slate-800 text-xs font-bold flex gap-3"><i class="fa-solid fa-money-bill-transfer text-green-400"></i> Withdraw</button>
-            <button onclick="handleLogout()" class="w-full text-left p-4 hover:bg-slate-800 text-xs font-bold text-red-400 flex gap-3 rounded-bl-2xl"><i class="fa-solid fa-power-off"></i> Logout</button>
-        </div>
-
-        <!-- Content -->
-        <main class="flex-1 overflow-y-auto custom-scroll pb-24">
-            <!-- Timer Strip -->
-            <div class="p-3 bg-slate-900 border-b border-slate-800 flex justify-between items-center shadow-md">
-                <div><p class="text-[9px] text-slate-400 font-bold uppercase tracking-wide">Period</p><p id="period-id" class="text-lg font-mono font-bold text-white">Loading...</p></div>
-                <div class="text-right"><p class="text-[9px] text-slate-400 font-bold uppercase tracking-wide">Count Down</p>
-                    <div class="flex gap-1 justify-end mt-0.5">
-                        <div id="timer-sec" class="text-2xl font-bold font-mono text-brand-gold">00</div>
-                    </div>
+        <div id="menu-dropdown" class="absolute top-16 right-3 w-64 bg-brand-card border border-slate-700 hidden z-40 rounded-2xl shadow-2xl origin-top-right animate-slide-up">
+            <div class="p-4 border-b border-slate-700 bg-slate-900/50 rounded-t-2xl flex items-center gap-3">
+                <img id="menu-avatar" src="" class="w-10 h-10 rounded-full border-2 border-brand-gold bg-slate-800">
+                <div class="overflow-hidden">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase">ID: <span id="menu-uid" class="text-brand-gold font-mono">...</span> <span id="kyc-badge" class="hidden text-[9px] bg-green-500 text-black px-1 rounded">KYC</span></p>
+                    <p id="menu-email" class="text-xs font-bold truncate text-white mt-1">...</p>
                 </div>
             </div>
+            <button onclick="openModal('personal-modal')" class="w-full text-left p-3.5 hover:bg-slate-800 text-xs font-bold flex gap-3 text-slate-300 hover:text-white transition border-b border-slate-800/50"><i class="fa-solid fa-user w-4 text-blue-400"></i> Personal Info</button>
+            <button onclick="openModal('kyc-modal')" class="w-full text-left p-3.5 hover:bg-slate-800 text-xs font-bold flex gap-3 text-slate-300 hover:text-white transition border-b border-slate-800/50"><i class="fa-solid fa-id-card w-4 text-yellow-400"></i> KYC Verification</button>
+            <button onclick="openModal('rules-modal')" class="w-full text-left p-3.5 hover:bg-slate-800 text-xs font-bold flex gap-3 text-slate-300 hover:text-white transition"><i class="fa-solid fa-book-open w-4 text-brand-gold"></i> Rules</button>
+            <button onclick="openModal('settings-modal')" class="w-full text-left p-3.5 hover:bg-slate-800 text-xs font-bold flex gap-3 text-slate-300 hover:text-white transition"><i class="fa-solid fa-gear w-4 text-slate-400"></i> Settings</button>
+            <button onclick="openSupport()" class="w-full text-left p-3.5 hover:bg-slate-800 text-xs font-bold flex gap-3 text-slate-300 hover:text-white transition"><i class="fa-solid fa-headset w-4 text-purple-400"></i> Support</button>
+            <button onclick="handleLogout()" class="w-full text-left p-3.5 hover:bg-slate-800 text-xs font-bold text-red-400 flex gap-3 rounded-b-2xl"><i class="fa-solid fa-power-off w-4"></i> Logout</button>
+        </div>
 
-            <!-- Betting Area -->
+        <!-- Main Game Content -->
+        <main class="flex-1 overflow-y-auto custom-scroll pb-24">
+            <div class="p-3 bg-slate-900 border-b border-slate-800 flex justify-between items-center shadow-md">
+                <div><p class="text-[9px] text-slate-400 font-bold uppercase tracking-wide">Period</p><p id="period-id" class="text-lg font-mono font-bold text-white">Loading...</p></div>
+                <div class="text-right"><p class="text-[9px] text-slate-400 font-bold uppercase tracking-wide">Count Down</p><div class="flex gap-1 justify-end mt-0.5"><div id="timer-sec" class="text-2xl font-bold font-mono text-brand-gold">00</div></div></div>
+            </div>
             <div class="p-4 space-y-6">
-                <!-- Colors -->
                 <div class="grid grid-cols-3 gap-3">
-                    <button onclick="openBetModal('Green', 'green', 2)" class="btn-press gradient-green h-20 rounded-xl shadow-lg shadow-green-500/10 flex flex-col items-center justify-center border-b-4 border-green-700"><span class="font-black text-xl drop-shadow-md">Green</span><span class="text-[10px] opacity-90">Win 2x</span></button>
-                    <button onclick="openBetModal('Violet', 'violet', 9)" class="btn-press gradient-violet h-20 rounded-xl shadow-lg shadow-violet-500/10 flex flex-col items-center justify-center border-b-4 border-violet-700"><span class="font-black text-xl drop-shadow-md">Violet</span><span class="text-[10px] opacity-90">Win 9x</span></button>
-                    <button onclick="openBetModal('Red', 'red', 2)" class="btn-press gradient-red h-20 rounded-xl shadow-lg shadow-red-500/10 flex flex-col items-center justify-center border-b-4 border-red-700"><span class="font-black text-xl drop-shadow-md">Red</span><span class="text-[10px] opacity-90">Win 2x</span></button>
+                    <button onclick="openBetModal('Green','green',2)" class="btn-press h-20 rounded-xl shadow-lg bg-gradient-to-b from-green-400 to-green-600 flex flex-col items-center justify-center border-b-4 border-green-700"><span class="font-black text-xl text-white drop-shadow-md">Green</span><span class="text-[10px] text-white opacity-90">2x</span></button>
+                    <button onclick="openBetModal('Violet','violet',9)" class="btn-press h-20 rounded-xl shadow-lg bg-gradient-to-b from-violet-400 to-violet-600 flex flex-col items-center justify-center border-b-4 border-violet-700"><span class="font-black text-xl text-white drop-shadow-md">Violet</span><span class="text-[10px] text-white opacity-90">9x</span></button>
+                    <button onclick="openBetModal('Red','red',2)" class="btn-press h-20 rounded-xl shadow-lg bg-gradient-to-b from-red-400 to-red-600 flex flex-col items-center justify-center border-b-4 border-red-700"><span class="font-black text-xl text-white drop-shadow-md">Red</span><span class="text-[10px] text-white opacity-90">2x</span></button>
                 </div>
-
-                <!-- Numbers -->
                 <div class="bg-brand-card p-4 rounded-2xl border border-slate-700 shadow-inner">
                     <div class="grid grid-cols-5 gap-3">
-                        <button onclick="openBetModal('0', 'violet', 9)" class="number-ball ball-0 mx-auto text-white text-lg shadow-lg btn-press">0</button>
-                        <button onclick="openBetModal('1', 'green', 9)" class="number-ball ball-green mx-auto text-white text-lg shadow-lg btn-press">1</button>
-                        <button onclick="openBetModal('2', 'red', 9)" class="number-ball ball-red mx-auto text-white text-lg shadow-lg btn-press">2</button>
-                        <button onclick="openBetModal('3', 'green', 9)" class="number-ball ball-green mx-auto text-white text-lg shadow-lg btn-press">3</button>
-                        <button onclick="openBetModal('4', 'red', 9)" class="number-ball ball-red mx-auto text-white text-lg shadow-lg btn-press">4</button>
-                        <button onclick="openBetModal('5', 'violet', 9)" class="number-ball ball-5 mx-auto text-white text-lg shadow-lg btn-press">5</button>
-                        <button onclick="openBetModal('6', 'red', 9)" class="number-ball ball-red mx-auto text-white text-lg shadow-lg btn-press">6</button>
-                        <button onclick="openBetModal('7', 'green', 9)" class="number-ball ball-green mx-auto text-white text-lg shadow-lg btn-press">7</button>
-                        <button onclick="openBetModal('8', 'red', 9)" class="number-ball ball-red mx-auto text-white text-lg shadow-lg btn-press">8</button>
-                        <button onclick="openBetModal('9', 'green', 9)" class="number-ball ball-green mx-auto text-white text-lg shadow-lg btn-press">9</button>
+                        <button onclick="openBetModal('0','violet',9)" class="number-ball ball-0 mx-auto text-white text-lg shadow-lg btn-press">0</button><button onclick="openBetModal('1','green',9)" class="number-ball ball-green mx-auto text-white text-lg shadow-lg btn-press">1</button><button onclick="openBetModal('2','red',9)" class="number-ball ball-red mx-auto text-white text-lg shadow-lg btn-press">2</button><button onclick="openBetModal('3','green',9)" class="number-ball ball-green mx-auto text-white text-lg shadow-lg btn-press">3</button><button onclick="openBetModal('4','red',9)" class="number-ball ball-red mx-auto text-white text-lg shadow-lg btn-press">4</button><button onclick="openBetModal('5','violet',9)" class="number-ball ball-5 mx-auto text-white text-lg shadow-lg btn-press">5</button><button onclick="openBetModal('6','red',9)" class="number-ball ball-red mx-auto text-white text-lg shadow-lg btn-press">6</button><button onclick="openBetModal('7','green',9)" class="number-ball ball-green mx-auto text-white text-lg shadow-lg btn-press">7</button><button onclick="openBetModal('8','red',9)" class="number-ball ball-red mx-auto text-white text-lg shadow-lg btn-press">8</button><button onclick="openBetModal('9','green',9)" class="number-ball ball-green mx-auto text-white text-lg shadow-lg btn-press">9</button>
                     </div>
                 </div>
-
-                <!-- Size -->
                 <div class="grid grid-cols-2 gap-4">
-                    <button onclick="openBetModal('Big', 'yellow', 2)" class="btn-press bg-gradient-to-b from-yellow-400 to-yellow-600 py-3 rounded-xl font-black text-xl uppercase shadow-lg border-b-4 border-yellow-700 text-white tracking-wide flex flex-col items-center"><span class="text-[10px] font-normal opacity-80 mb-1">Win 2x</span>Big</button>
-                    <button onclick="openBetModal('Small', 'blue', 2)" class="btn-press bg-gradient-to-b from-blue-400 to-blue-600 py-3 rounded-xl font-black text-xl uppercase shadow-lg border-b-4 border-blue-700 text-white tracking-wide flex flex-col items-center"><span class="text-[10px] font-normal opacity-80 mb-1">Win 2x</span>Small</button>
+                    <button onclick="openBetModal('Big','yellow',2)" class="btn-press bg-gradient-to-b from-yellow-400 to-yellow-600 py-3 rounded-xl font-black text-xl uppercase text-white border-b-4 border-yellow-700 flex flex-col items-center shadow-lg"><span class="text-[10px] font-normal opacity-80 mb-1">2x</span>Big</button>
+                    <button onclick="openBetModal('Small','blue',2)" class="btn-press bg-gradient-to-b from-blue-400 to-blue-600 py-3 rounded-xl font-black text-xl uppercase text-white border-b-4 border-blue-700 flex flex-col items-center shadow-lg"><span class="text-[10px] font-normal opacity-80 mb-1">2x</span>Small</button>
                 </div>
-
-                <!-- History -->
                 <div class="bg-brand-card rounded-2xl border border-slate-700 overflow-hidden">
-                    <div class="p-3 bg-slate-800 border-b border-slate-700 font-bold text-xs uppercase text-slate-400 tracking-wide">Game History</div>
-                    <table class="w-full text-center text-xs">
-                        <thead class="text-slate-500 border-b border-slate-700 bg-slate-800/50"><tr><th class="py-3">Period</th><th>Number</th><th>Size</th><th>Color</th></tr></thead>
-                        <tbody id="history-rows" class="divide-y divide-slate-700/50 text-slate-300"></tbody>
-                    </table>
+                    <div class="p-3 bg-slate-800 border-b border-slate-700 font-bold text-xs uppercase text-slate-400">History</div>
+                    <table class="w-full text-center text-xs"><thead class="text-slate-500 border-b border-slate-700 bg-slate-800/50"><tr><th class="py-3">Period</th><th>Num</th><th>Size</th><th>Color</th></tr></thead><tbody id="history-rows" class="divide-y divide-slate-700/50 text-slate-300"></tbody></table>
                 </div>
             </div>
         </main>
 
-        <!-- RULES MODAL -->
-        <div id="rules-modal" class="fixed inset-0 z-[60] hidden items-center justify-center modal-overlay p-6">
-            <div class="w-full max-w-sm bg-brand-card rounded-2xl border border-slate-600 shadow-2xl overflow-hidden animate-slide-up">
-                <div class="bg-slate-800 p-4 flex justify-between items-center border-b border-slate-700">
-                    <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-book-open text-brand-gold mr-2"></i> Game Rules</h3>
-                    <button onclick="closeModal('rules-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-                <div class="p-6 space-y-4">
-                    <div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-700">
-                        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-violet-500 flex items-center justify-center font-bold text-white text-xs">VIO</div><div><p class="text-sm font-bold text-white">Violet</p><p class="text-[10px] text-slate-400">0, 5</p></div></div>
-                        <div class="text-right"><p class="text-brand-gold font-black text-xl">9x</p></div>
-                    </div>
-                    <div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-700">
-                        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-bold text-white">NUM</div><div><p class="text-sm font-bold text-white">Numbers</p><p class="text-[10px] text-slate-400">0-9</p></div></div>
-                        <div class="text-right"><p class="text-brand-gold font-black text-xl">9x</p></div>
-                    </div>
-                    <div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-700">
-                        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-red-500 flex items-center justify-center font-bold text-white text-xs">R/G</div><div><p class="text-sm font-bold text-white">Red / Green / Size</p><p class="text-[10px] text-slate-400">Red, Green, Big, Small</p></div></div>
-                        <div class="text-right"><p class="text-brand-gold font-black text-xl">2x</p></div>
-                    </div>
-                    <button onclick="closeModal('rules-modal')" class="w-full py-3 bg-slate-700 hover:bg-slate-600 rounded-xl font-bold text-white mt-2">Close</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- BOTTOM BETTING SHEET -->
-        <div id="bet-modal" class="fixed inset-x-0 bottom-0 z-50 hidden items-end justify-center modal-overlay h-full">
-            <div class="w-full bg-[#1e293b] rounded-t-3xl p-5 animate-slide-up shadow-[0_-10px_40px_rgba(0,0,0,0.6)] border-t border-slate-600">
-                <div class="flex justify-between items-center mb-5">
-                    <div><p class="text-xs text-slate-400 uppercase font-bold mb-0.5">Selected</p><h3 class="text-2xl font-black text-white uppercase tracking-wide" id="bet-target">RED</h3></div>
-                    <button onclick="closeBetModal()" class="w-8 h-8 rounded-full bg-slate-700 text-slate-300 hover:bg-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-                <div class="bg-slate-900 p-4 rounded-2xl flex items-center mb-4 border border-slate-700">
-                    <span id="bet-currency-symbol" class="text-brand-gold mr-3 font-bold text-xl">₹</span>
-                    <input type="number" id="bet-input" class="bg-transparent text-3xl font-bold text-white w-full outline-none placeholder-slate-600" value="1" min="1">
-                </div>
-                <div class="grid grid-cols-4 gap-2 mb-2">
-                    <button onclick="addBetAmt(1)" class="bg-slate-800 py-2.5 rounded-lg border border-slate-600 text-xs font-bold hover:bg-slate-700 text-white active:scale-95">+1</button>
-                    <button onclick="addBetAmt(5)" class="bg-slate-800 py-2.5 rounded-lg border border-slate-600 text-xs font-bold hover:bg-slate-700 text-white active:scale-95">+5</button>
-                    <button onclick="addBetAmt(10)" class="bg-slate-800 py-2.5 rounded-lg border border-slate-600 text-xs font-bold hover:bg-slate-700 text-white active:scale-95">+10</button>
-                    <button onclick="addBetAmt(50)" class="bg-slate-800 py-2.5 rounded-lg border border-slate-600 text-xs font-bold hover:bg-slate-700 text-white active:scale-95">+50</button>
-                </div>
-                <div class="grid grid-cols-4 gap-2 mb-6">
-                    <button onclick="mulBetAmt(2)" class="bg-brand-gold/10 py-2.5 rounded-lg border border-brand-gold/20 text-xs font-bold text-brand-gold hover:bg-brand-gold hover:text-black active:scale-95">2x</button>
-                    <button onclick="mulBetAmt(5)" class="bg-brand-gold/10 py-2.5 rounded-lg border border-brand-gold/20 text-xs font-bold text-brand-gold hover:bg-brand-gold hover:text-black active:scale-95">5x</button>
-                    <button onclick="mulBetAmt(10)" class="bg-brand-gold/10 py-2.5 rounded-lg border border-brand-gold/20 text-xs font-bold text-brand-gold hover:bg-brand-gold hover:text-black active:scale-95">10x</button>
-                    <button onclick="mulBetAmt(100)" class="bg-brand-gold/10 py-2.5 rounded-lg border border-brand-gold/20 text-xs font-bold text-brand-gold hover:bg-brand-gold hover:text-black active:scale-95">100x</button>
-                </div>
-                <div class="flex justify-between text-xs text-slate-400 font-bold mb-4 px-1">
-                    <span>Avail: <span id="bet-balance-display" class="text-white">0.00</span></span>
-                    <span class="text-brand-gold">Win: <span id="potential-win">2x</span></span>
-                </div>
-                <button onclick="confirmBet()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-brand-gold to-yellow-500 text-black font-black text-lg shadow-lg shadow-yellow-500/20 hover:shadow-yellow-500/40 transition transform active:scale-[0.98] uppercase tracking-wider">CONFIRM BET</button>
-            </div>
-        </div>
-
-        <!-- MODALS: DEPOSIT, WITHDRAW, SETTINGS, WIN -->
-        <div id="deposit-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay p-4"><div class="bg-brand-card w-full max-w-sm p-6 rounded-2xl border border-slate-700 relative shadow-2xl"><button onclick="closeModal('deposit-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white
+        <!-- MODALS -->
+        <div id="rules-modal" class="fixed inset-0 z-[60] hidden items-center justify-center modal-overlay p-6"><div class="w-full max-w-sm bg-brand-card rounded-2xl border border-slate-600 shadow-2xl overflow-hidden animate-slide-up"><div class="bg-slate-800 p-4 flex justify-between items-center border-b border-slate-700"><h3 class="text-lg font-bold text-white"><i class="fa-solid fa-book-open text-brand-gold mr-2"></i> Game Rules</h3><button onclick="closeModal('rules-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button></div><div class="p-6 space-y-4"><div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-700"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-violet-500 flex items-center justify-center font-bold text-white text-xs">VIO</div><div><p class="text-sm font-bold text-white">Violet</p><p class="text-[10px] text-slate-400">0, 5</p></div></div><div class="text-right"><p class="text-brand-gold font-black text-xl">9x</p></div></div><div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-700"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-bold text-white">NUM</div><div><p class="text-sm font-bold text-white">Numbers</p><p class="text-[10px] text-slate-400">0-9</p></div></div><div class="text-right"><p class="text-brand-gold font-black text-xl">9x</p></div></div><div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-700"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-red-500 flex items-center justify-center font-bold text-white text-xs">R/G</div><div><p class="text-sm font-bold text-white">Red / Green / Size</p><p class="text-[10px] text-slate-400">Red, Green, Big, Small</p></div></div><div class="text-right"><p class="text-brand-gold font-black text-xl">2x</p></div></div><button onclick="closeModal('rules-modal')" class="w-full py-3 bg-slate-700 hover:bg-slate-600 rounded-xl font-bold text-white mt-2">Close</button></div></div></div>
+        <div id="personal-modal" class="fixed inset-0 z-[60] hidden items-center justify-center modal-overlay p-4"><div class="bg-brand-card w-full max-w-sm p-6 rounded-2xl border border-slate-700 relative shadow-2xl animate-slide-up"><button onclick="closeModal('personal-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button><h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2"><i class="fa-solid fa-id-card text-brand-gold"></i> Personal Center</h3><div class="text-center mb-6"><div class="relative w-20 h-20 mx-auto"><img id="profile-pic" src="" class="w-full h-full rounded-full border-2 border-brand-gold bg-slate-800"><button onclick="openModal('avatar-modal')" class="absolute bottom-0 right-0 w-6 h-6 bg-slate-200 rounded-full flex items-center justify-center text-black shadow-lg hover:scale-110 transition"><i class="fa-solid fa-camera text-[10px]"></i></button></div><p class="text-xs text-slate-400 mt-2">Tap icon to change</p></div><div class="space-y-3"><div class="bg-slate-900 p-3 rounded-xl border border-slate-700"><p class="text-[10px] text-slate-500 uppercase font-bold">UID</p><p id="personal-uid" class="text-brand-gold font-mono font-bold text-lg tracking-wider">Loading...</p></div><div class="bg-slate-900 p-3 rounded-xl border border-slate-700"><p class="text-[10px] text-slate-500 uppercase font-bold">Email / Pho
